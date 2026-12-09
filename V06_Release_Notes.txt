@@ -1,0 +1,113 @@
+ASTRAL ENGINEERING — TECHNICAL BULLETIN No. 24
+ASTRAL VIRTUAL TELEVISION LABORATORY — V06
+29 November 2026
+
+INSTALLATION
+Extract the entire ZIP into a new Development\V06 folder. Keep V05 intact.
+Open index.html in Edge or Chrome. No installation or internet required.
+F11 toggles full-screen mode; Ctrl+0 resets browser zoom.
+
+RELEASE CONTENTS
+001 Line Discarding: retained from V05, including all four discard ratios,
+all 14 phases, and adjacent-pair averaging. Existing settings remain when
+switching experiments during the same session.
+002 Nearest-Neighbour: NEW, exact target height with copied source rows.
+003 Two-Line Interpolation: NEW, exact target height with weighted pixels.
+004–009 remain planned, not clickable. All five original test pictures,
+three display modes, seven instruments and artwork are retained.
+The two new experiments share the target-height selector, picture, display
+mode and instrument selection, making comparison easy. Opening the app
+starts Experiment 001, with its original V05 default settings.
+
+FIRST EXPERIMENT — EXACT OUTPUT HEIGHT
+1. Select 001; Keep 2, discard 1, with the default phase. Results: 384 rows.
+2. Select 002. Select the target of 378 rows. Results: 378, error zero.
+3. Select Diagonal Edge; compare the input and converted monitor.
+4. Select 003. The output is still 378 rows; its pixel values are now
+   weighted from neighbouring source rows rather than merely copied.
+5. Switch freely between 002 and 003. Their target-height settings agree.
+6. Inspect Raw pixels: 378/576 = 65.625% of the original picture height.
+   The horizontal width remains 768 samples. Return to normal 4:3 display.
+
+SECOND EXPERIMENT — ALIASING AND AVERAGING
+1. Select Fine Horizontal Detail and 002; choose 288 output rows.
+2. The first band becomes light (230), because centre alignment chooses
+   the higher row index in a tie (even source rows in 1-based notation).
+3. Select 003 at the same 288-row setting. The first band becomes grey
+   (128). In this specific ratio, linear interpolation is equal averaging.
+4. In Pixel Inspector enter column 32 and output row 1; commit with Tab
+   or Enter (leaving the input). The source codes are 25 and 230, equal
+   weights; round 127.5 to 128. Compare with 001, averaging enabled.
+5. Set target back to 378. The weights now vary across the picture, so
+   the alternating detail is not uniformly averaged. This is one reason
+   a proper low-pass filter matters before downsampling.
+
+THIRD EXPERIMENT — FOLLOW ONE PIXEL
+1. Select 003, Fine Horizontal Detail, 378 target rows.
+2. Pixel Inspector: column 32, output row 1 (commit with Tab).
+3. The ideal source coordinate is 1.2619 (1-based), input rows 1 and 2.
+   The calculation is 25 x 0.738095... + 230 x 0.261904... = 78.690...
+   rounded to 79. The displayed weights are rounded for readability only.
+4. Select 002 and inspect output row 1. Source row 1 is nearest; code 25.
+5. Try output row 190 on the railway picture. Click either monitor, or
+   enter source or destination row numbers, to inspect real pixel codes.
+   Clicking the output selects the precise output row. Clicking the input
+   selects its first contributing output, if any; a source row can
+   contribute to more than one interpolated row.
+6. Sampling shows the full raster and eight local output positions.
+   Green is the sampling position actually used; amber dashes show ideal
+   fractional positions in 002/003. For 003 the traces coincide.
+7. Brightness shows the input codes and output codes at their source
+   coordinates. Magnifier shows the region around the selection.
+
+MATHEMATICAL MODEL
+H = 576 input rows; N = selected output rows (maximum H).
+Zero-based output row j has ideal source centre s = (j+0.5)*H/N-0.5.
+Nearest-neighbour uses floor(s+0.5), choosing the larger index at ties.
+Linear: a=floor(s), t=s-a; output=round((1-t)*A+t*B), where A and B
+are the source pixels at a and a+1. Exact row positions are copied.
+The code uses denominator 2*N and integer numerators to avoid floating
+point ambiguity in address selection and half-up rounding. It returns
+actual stored monochrome bytes and source row/weight metadata. Canvas
+only displays the results. No output brightness is invented by the
+browser for the conversion itself, though browser display scaling may
+introduce visible artefacts. Use the numeric inspector for exact codes.
+
+SOURCE ORGANISATION
+experiments/experiment_001.js: unchanged V05 periodic discard and average.
+experiments/experiment_002.js: independent nearest/linear routines, exported
+as Experiment002.nearest and Experiment003.linear; shared centre mapping.
+js/laboratory.js: selection and coordination; js/display.js: displays and
+instruments. index.html and css/laboratory.css: front panel. The original
+artwork and all test-picture data are unchanged from supplied V05.
+V05_Release_Notes.txt contains the original release documentation.
+
+VERIFICATION
+Node.js: original Experiment 001 tests pass (all 14 phases, every byte,
+averaging, invalid inputs). New tests pass for 10 heights, including the
+six offered in UI, every output pixel of an independent 8-column test
+frame, all source addresses and weights, identity, ties, tiny frames and
+invalid inputs. Chromium/Playwright: original browser tests pass; all
+pixels compared against independent reference formula at all six UI
+heights for 002/003 using fine detail; all five test pictures, all seven
+instruments, output row entry, return to 001 preserving its phase, and
+normal desktop layouts checked at 1280x720, 1366x768 and 1920x1080.
+No JS exceptions observed. Screenshots were visually reviewed.
+Browser tests embed local resources in the test page; local-file launch
+on the user's Windows computer remains to be confirmed. Other viewport
+sizes or browser zoom settings may need scrolling.
+Optional developer commands (not required to use the app):
+  node tests/test_experiment_001.js
+  node tests/test_experiments_002_003.js
+  python tests/test_browser.py
+The last requires Playwright, BeautifulSoup and Chromium; set
+CHROMIUM_PATH as needed. Optional AVL_PREVIEW and AVL_SAMPLING_PREVIEW
+variables save screenshots to specified paths.
+
+LIMITATIONS AND NEXT STEP
+The target 378 is an illustrative active-picture model, not the full
+405-line raster. Output width is 768; horizontal scaling to 504 is not
+yet performed. No field timing, blanking, sync, CRT physics, composite
+signal, or FPGA hardware timing is modelled. Linear interpolation is not
+an adequate general anti-alias filter. Experiment 004 (area averaging)
+is a natural next step for comparing filtering during downsampling.

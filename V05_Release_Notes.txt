@@ -1,0 +1,125 @@
+ASTRAL ENGINEERING — TECHNICAL BULLETIN No. 24 (provisional)
+VIRTUAL TELEVISION LABORATORY
+V05 — Consolidation and natural picture material
+28 November 2026
+
+INSTALLATION
+Extract ALL files into a new Development\V05 directory. Preserve V04.
+Double-click index.html in Edge or Chrome; F11 toggles full-screen mode.
+No internet, server, installation or Node.js is required for operation.
+Ctrl+0 resets browser zoom. On smaller screens use Ctrl+- if needed.
+
+CHANGES FROM V04
+The analytical instruments now share a selectable lower panel. The seven
+buttons select Results, Line Mapping, Magnifier, Sampling, Brightness,
+Pixel Inspector and Theory. The earlier show/hide checkboxes are replaced
+by these buttons; none of the analytical views is removed. All are kept
+up to date even while hidden. Use left/right arrows to navigate the tabs.
+The gold measurement cursor appears when Brightness, Magnifier or Pixel
+Inspector is selected. Its vertical line denotes the measured column;
+the small circle marks the selected row where that row contributes to an
+output sample. If discarded, the output has no circle. The brightness
+analyser offers optional joined samples, with a labelled vertical axis.
+Two original AI-generated fictional period scenes are included, not actual
+film stills. The railway image was resized with Lanczos filtering; the
+noir scene was cropped to the lower scene around the detective and blinds,
+then fitted to 4:3 and resized. Both are 768 x 576 8-bit monochrome PNGs.
+The PNG bytes are represented as raw grayscale sample arrays in a local
+JavaScript data file, so no network or image-read permission is needed.
+The Aarduark artwork and Experiment 001 conversion algorithm are unchanged.
+
+EXPERIMENT A — THE ALIASING TRAP
+1. Select Fine Horizontal Detail and Keep 1, discard 1.
+2. Select Discard even rows (retain odd). The first band becomes dark.
+3. Select Discard odd rows (retain even). It becomes light.
+4. Tick Average adjacent pairs instead (2 -> 1). It becomes mid-grey.
+5. Inspect column 32, input row 289. The original pattern alternates codes
+   25 and 230; the average is 127.5, rounded to 128.
+   Each method produces 288 output rows. Only the sampling method changes.
+6. Untick averaging to restore the selected discard phase.
+
+EXPERIMENT B — INSPECT THE PICTURE
+Click either monitor, or type a column and input row in Pixel Inspector.
+Coordinates shown are 1-based. Clicking an output row selects its first
+contributing original row. Read the original and output brightness codes,
+and the contributing row numbers or the notice that a row was discarded.
+The magnified images follow the selected region. The brightness plot shows
+24 original rows; green dots are input codes, amber squares are output
+codes at their original sampling positions (pair midpoints for averaging).
+The dashed vertical line marks the selected original row. Overlapping
+markers indicate copied values. Browser display rescaling may introduce
+extra visible artefacts; the numeric readouts show the actual stored data.
+
+EXPERIMENT C — OTHER DISCARD RATIOS
+Select Keep 2, Keep 3 or Keep 4 and choose which row in each cycle to
+remove. The default removes the last row of the cycle, as in V02.
+Keep 1: 288 rows; Keep 2: 384; Keep 3: 432; Keep 4: 460 or 461 depending
+on phase (the final cycle is incomplete). No padding is applied.
+Averaging is a separate fixed 2:1 experiment, not a general 625-to-405
+algorithm. It disables the ratio and phase controls while active.
+
+EXPERIMENT D — PICTURE GEOMETRY
+1. Select Monochrome Testcard; untick averaging; choose Keep 2, discard 1.
+2. Normal television (4:3): 384 stored rows fill the original raster.
+3. Raw pixels (equal scale): the output occupies 384/576 = 2/3 of
+   the original height, centred in black. The circle is an ellipse.
+4. Keep 1, discard 1: the output is half-height (768 x 288).
+5. Tick Reference circle: a dashed gold circle shows the original
+   geometry on the output raster, independent of the picture data.
+   It is available only for the testcard.
+6. Visible scanning lines: the pictures fill the 4:3 raster with dark
+   gaps between stored rows. The magnified displays also show these gaps.
+   At normal monitor size individual gaps may be unresolved or produce
+   display aliasing. This is a schematic raster, not a CRT beam model.
+7. Switch among modes and inspect pixels: values and row counts do not
+   change. The display modes do not interpolate or modify the byte store.
+   The magnified view continues to show the matched source region.
+
+EXPERIMENT E — NATURAL PICTURE MATERIAL
+1. Select Railway Station or Film Noir Detective from Test Picture.
+2. Select Normal television (4:3) and Keep 1, discard 1.
+3. Compare the window frames, bridge, pinstripes, blinds and edges.
+4. Switch the discard phase. Note changes to fine detail and texture.
+5. Tick adjacent-pair averaging. Compare with the discard result; both
+   produce 288 rows. Averaging reduces some aliasing but softens detail.
+6. Open Brightness and click a high-contrast feature. The gold vertical
+   cursor selects the measured column; the graph shows 24 original rows.
+7. Select Pixel Inspector to read the exact original and converted codes.
+   Magnifier shows the matched source region. The displayed image itself
+   may have browser scaling artefacts; exact sample values are authoritative.
+
+ARCHITECTURE
+index.html                      Front panel and instrument pages
+css/laboratory.css              Vintage appearance and responsive layout
+js/video.js                     Common 8-bit frames and test pictures
+js/display.js                   Canvas rendering and analytical SVGs
+js/laboratory.js                Experiment controls and inspection
+js/instruments.js               Independent analytical tab navigation
+experiments/experiment_001.js   Unchanged conversion algorithms
+ graphics/                      Existing artwork
+ testcards/                     Original prepared grayscale PNGs and data
+ tests/test_experiment_001.js     Node.js numerical regression checks
+ tests/test_browser.py           Optional Python/Playwright browser checks
+
+VALIDATION
+All existing mathematical regression tests passed: four discard ratios,
+all 14 phases, all pixel bytes, averaging and invalid inputs. Browser
+checks use the supplied files embedded into a test page because direct
+file:// navigation is blocked by the test environment. Verified all
+seven instrument tabs, both photographic patterns, source and output pixel
+correspondence for half-rate discard, dark/light/grey values (25/230/128),
+display geometry, reference-circle visibility and joined graph traces.
+At 1280 x 720, 1366 x 768 and 1920 x 1080 the seven panels fit in the
+normal-mode desktop viewport during the browser check. Smaller viewports,
+large browser zoom or other modes may still require scrolling. Windows
+local-file acceptance test remains outstanding. No JS exceptions observed.
+Optional regression: node tests/test_experiment_001.js
+Optional browser test: Python with Playwright and Chromium installed;
+set CHROMIUM_PATH to its executable if needed.
+
+LIMITATIONS
+Active-picture frame model only, not a complete television signal. The
+378-row target is illustrative; no horizontal resampling, interlace,
+blanking, sync or analogue bandwidth modelling. Experiments 002–009 are
+planned but not implemented. V05 intentionally postpones nearest-neighbour
+conversion until the next version. Preserve V05 following acceptance.

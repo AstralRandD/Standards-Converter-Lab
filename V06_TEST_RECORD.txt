@@ -1,0 +1,45 @@
+PASS keep 1, discard 1: 288 rows, all source indices and bytes correct
+PASS keep 2, discard 1: 384 rows, all source indices and bytes correct
+PASS keep 3, discard 1: 432 rows, all source indices and bytes correct
+PASS keep 4, discard 1: 461 rows, all source indices and bytes correct
+PASS invalid inputs rejected
+PASS all 14 discard phases, source groups and pixel bytes
+PASS pair averaging, rounding, incomplete pair and aliasing demonstration
+PASS 576 -> 1: every pixel, address and weight checked
+PASS 576 -> 2: every pixel, address and weight checked
+PASS 576 -> 7: every pixel, address and weight checked
+PASS 576 -> 288: every pixel, address and weight checked
+PASS 576 -> 378: every pixel, address and weight checked
+PASS 576 -> 384: every pixel, address and weight checked
+PASS 576 -> 432: every pixel, address and weight checked
+PASS 576 -> 460: every pixel, address and weight checked
+PASS 576 -> 575: every pixel, address and weight checked
+PASS 576 -> 576: every pixel, address and weight checked
+PASS ties, identity, tiny frames, half-rate aliasing and invalid inputs
+initial 384 []
+mode normal 100%
+mode raw 50%
+mode scan 100%
+(1366, 768) results {'w': 1366, 'h': 768}
+(1366, 768) mapping {'w': 1366, 'h': 768}
+(1366, 768) magnifier {'w': 1366, 'h': 768}
+(1366, 768) sampling {'w': 1366, 'h': 768}
+(1366, 768) brightness {'w': 1366, 'h': 768}
+(1366, 768) pixel {'w': 1366, 'h': 768}
+(1366, 768) theory {'w': 1366, 'h': 768}
+(1920, 1080) results {'w': 1920, 'h': 1080}
+(1920, 1080) mapping {'w': 1920, 'h': 1080}
+(1920, 1080) magnifier {'w': 1920, 'h': 1080}
+(1920, 1080) sampling {'w': 1920, 'h': 1080}
+(1920, 1080) brightness {'w': 1920, 'h': 1080}
+(1920, 1080) pixel {'w': 1920, 'h': 1080}
+(1920, 1080) theory {'w': 1920, 'h': 1080}
+(1280, 720) results {'w': 1280, 'h': 720}
+(1280, 720) mapping {'w': 1280, 'h': 720}
+(1280, 720) magnifier {'w': 1280, 'h': 720}
+(1280, 720) sampling {'w': 1280, 'h': 720}
+(1280, 720) brightness {'w': 1280, 'h': 720}
+(1280, 720) pixel {'w': 1280, 'h': 720}
+(1280, 720) theory {'w': 1280, 'h': 720}
+PASS V06 all six target heights, every rendered pixel, all five pictures, all instruments, experiment switching and desktop layout
+PASS inlined local assets, all controls and pixel checks []
