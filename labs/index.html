@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Astral Engineering’s interactive laboratories for television standards conversion and parsing.">
+<title>Virtual Laboratories | Astral Engineering</title>
+<style>
+  :root {
+    --navy: #17253b;
+    --burgundy: #762039;
+    --paper: #faf3e5;
+    --rule: #b68e77;
+    color: var(--navy);
+    background: var(--paper);
+    font: 1rem/1.5 Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
+
+  header {
+    background: var(--navy);
+    color: var(--paper);
+    border-bottom: 5px solid var(--burgundy);
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: .7rem;
+    font-size: clamp(.95rem, 3vw, 1.5rem);
+    font-weight: bold;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  .masthead img { width: 3.5rem; height: 3.5rem; object-fit: contain; }
+
+  h1, h2 { color: var(--burgundy); line-height: 1.08; }
+  h1 {
+    margin: 0 0 1.5rem;
+    padding: 1.7rem 0 1rem;
+    border-bottom: 2px solid var(--navy);
+    font-size: clamp(2.2rem, 7vw, 4.9rem);
+    letter-spacing: -.04em;
+  }
+
+  .labs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-bottom: 2rem; }
+  article { display: flex; flex-direction: column; border: 1px solid var(--rule); padding: .8rem; }
+  .details { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1rem .3rem .3rem; }
+  h2 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); margin: 0; }
+  p { margin: .65rem 0 1rem; font-size: 1.1rem; }
+  .open {
+    margin-top: auto;
+    padding: .55rem 1.15rem;
+    border-radius: .2rem;
+    color: white;
+    background: var(--burgundy);
+    font: bold .95rem/1.4 system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .open:hover { background: var(--navy); }
+  .open:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+  .next { margin: .8rem 0 0; font-size: 1rem; }
+
+  .illustration {
+    aspect-ratio: 2 / 1;
+    display: grid;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .television {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4%;
+    padding: 6%;
+    background: radial-gradient(ellipse at 50% 0%, #77716a, #35343a);
+  }
+  .receiver {
+    aspect-ratio: 1.18;
+    padding: 7% 7% 12%;
+    border: 2px solid #76716c;
+    border-radius: 11%;
+    background: linear-gradient(145deg, #333336, #161619 70%);
+    box-shadow: 0 .35rem .7rem #14131599, inset 0 0 0 .2rem #9993;
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border-radius: 15%;
+    border: 3px solid #111;
+    background:
+      repeating-linear-gradient(0deg, #0004 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse, #a4a7a2, #525658);
+    overflow: hidden;
+  }
+  .screen::before {
+    content: "";
+    height: 83%;
+    aspect-ratio: 1;
+    border: 2px solid #eee;
+    border-radius: 50%;
+  }
+  .screen::after {
+    position: absolute;
+    content: "";
+    width: 62%;
+    height: 18%;
+    background: linear-gradient(90deg, #181818 20%, #575757 20% 40%, #858585 40% 60%, #bbb 60% 80%, #f5f5f5 80%);
+  }
+  .receiver:last-child .screen::before { height: 68%; aspect-ratio: 1.23; }
+
+  .parsing {
+    place-items: center;
+    background-color: #f4e9d4;
+    background-image: linear-gradient(#9c785124 1px, transparent 1px), linear-gradient(90deg, #9c785124 1px, transparent 1px);
+    background-size: 1.1rem 1.1rem;
+  }
+  .tree { width: 86%; text-align: center; font-size: clamp(.72rem, 2vw, 1.4rem); font-style: italic; }
+  .tree strong { color: var(--burgundy); }
+  .children { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding-top: .5em; }
+  .children::before { position: absolute; content: ""; inset: .1em 25% auto; border-top: 1px solid; }
+  .branch { position: relative; padding-top: .25em; }
+  .branch::before { position: absolute; content: ""; top: -.4em; left: 50%; height: .55em; border-left: 1px solid; }
+  .word { display: block; color: var(--burgundy); }
+
+  @media (max-width: 42rem) {
+    .labs { grid-template-columns: 1fr; }
+    .tree { font-size: clamp(.85rem, 4vw, 1.4rem); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap masthead">
+    <img src="../graphics/aarduark.png" width="56" height="56" alt="">
+    <span>Astral Engineering</span>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Virtual Laboratories</h1>
+  <div class="labs">
+    <article>
+      <div class="illustration television" aria-hidden="true">
+        <div class="receiver"><div class="screen"></div></div>
+        <div class="receiver"><div class="screen"></div></div>
+      </div>
+      <div class="details">
+        <h2>Standards Converter Lab</h2>
+        <p>Explore how television pictures change between line standards.</p>
+        <a class="open" href="../" aria-label="Open Standards Converter Lab simulator">Open simulator</a>
+        <p class="next"><em>Next experiment</em> · Horizontal scaling</p>
+      </div>
+    </article>
+    <article>
+      <div class="illustration parsing" aria-hidden="true">
+        <div class="tree">
+          <strong>S</strong>
+          <div class="children">
+            <div class="branch">
+              NP
+              <div class="children">
+                <div class="branch">Det<span class="word">The</span></div>
+                <div class="branch">N<span class="word">boy</span></div>
+              </div>
+            </div>
+            <div class="branch">
+              VP
+              <div class="children">
+                <div class="branch">V<span class="word">saw</span></div>
+                <div class="branch">
+                  NP
+                  <div class="children">
+                    <div class="branch">Det<span class="word">the</span></div>
+                    <div class="branch">N<span class="word">dog</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="details">
+        <h2>Parsing Laboratory</h2>
+        <p>Step through a parse and explore how alternative trees are formed.</p>
+        <a class="open" href="https://astralrandd.github.io/parsing-laboratory/" aria-label="Open Parsing Laboratory simulator">Open simulator</a>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>
