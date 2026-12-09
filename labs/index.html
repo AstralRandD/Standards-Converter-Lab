@@ -145,6 +145,27 @@
   .branch::before { position: absolute; content: ""; top: -.4em; left: 50%; height: .55em; border-left: 1px solid; }
   .word { display: block; color: var(--burgundy); }
 
+  .waveforms {
+    align-content: center;
+    gap: 13%;
+    padding-inline: 12%;
+    background-color: #19283c;
+    background-image: linear-gradient(#d5e7ff20 1px, transparent 1px), linear-gradient(90deg, #d5e7ff20 1px, transparent 1px);
+    background-size: 1rem 1rem;
+  }
+  .waveforms span {
+    height: 1.4rem;
+    background: #ead4a7;
+    clip-path: polygon(0 84%, 14% 84%, 14% 10%, 33% 10%, 33% 84%, 52% 84%, 52% 10%, 71% 10%, 71% 84%, 90% 84%, 90% 10%, 100% 10%, 100% 24%, 92% 24%, 92% 98%, 69% 98%, 69% 24%, 54% 24%, 54% 98%, 31% 98%, 31% 24%, 16% 24%, 16% 98%, 0 98%);
+  }
+  .waveforms span:nth-child(2) { width: 85%; justify-self: end; background: #a7c6c3; }
+  .waveforms span:nth-child(3) { width: 72%; background: #dba5a4; }
+
+  @media (min-width: 64rem) {
+    .labs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .details h2 { font-size: clamp(1.5rem, 2.45vw, 2.15rem); }
+  }
+
   @media (max-width: 42rem) {
     .labs { grid-template-columns: 1fr; }
     .tree { font-size: clamp(.85rem, 4vw, 1.4rem); }
@@ -205,6 +226,16 @@
         <h2>Parsing Laboratory</h2>
         <p>Step through a parse and explore how alternative trees are formed.</p>
         <a class="open" href="https://astralrandd.github.io/parsing-laboratory/" aria-label="Open Parsing Laboratory simulator">Open simulator</a>
+      </div>
+    </article>
+    <article>
+      <div class="illustration waveforms" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="details">
+        <h2>FPGA Laboratory</h2>
+        <p>Step a clock through a flip-flop, a register and a virtual HDMI receiver.</p>
+        <a class="open" href="../fpga/" aria-label="Open FPGA Laboratory simulator">Open simulator</a>
       </div>
     </article>
   </div>
