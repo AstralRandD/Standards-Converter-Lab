@@ -21,23 +21,37 @@
   .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
 
   header {
-    background: var(--navy);
+    width: min(70rem, calc(100% - 2rem));
+    margin: clamp(.75rem, 2vw, 1.5rem) auto 0;
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: 3px solid var(--burgundy);
+    background: linear-gradient(105deg, #243147, #182439 72%);
     color: var(--paper);
-    border-bottom: 5px solid var(--burgundy);
   }
 
   .masthead {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding-block: .7rem;
-    font-size: clamp(.95rem, 3vw, 1.5rem);
+    gap: .75rem;
+    width: 100%;
+    padding: .35rem .9rem;
+    font-size: clamp(.86rem, 2.35vw, 1.3rem);
     font-weight: bold;
-    letter-spacing: .09em;
+    letter-spacing: .08em;
+    line-height: 1.2;
     text-transform: uppercase;
   }
 
-  .masthead img { width: 3.5rem; height: 3.5rem; object-fit: contain; }
+  .masthead img {
+    display: block;
+    flex: none;
+    width: clamp(3.05rem, 7.5vw, 5rem);
+    height: clamp(1.75rem, 4.5vw, 2.7rem);
+    padding-right: .65rem;
+    border-right: 1px solid #f7ecd29c;
+    object-fit: contain;
+    filter: grayscale(1) sepia(.28) brightness(1.3);
+  }
 
   h1, h2 { color: var(--burgundy); line-height: 1.08; }
   h1 {
