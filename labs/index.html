@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Astral Engineering’s interactive laboratories for television standards conversion and parsing.">
+<meta name="description" content="Astral Engineering’s interactive laboratories for television standards conversion, parsing and FPGA design.">
 <title>Virtual Laboratories | Astral Engineering</title>
 <style>
   :root {
@@ -161,6 +161,58 @@
   .waveforms span:nth-child(2) { width: 85%; justify-self: end; background: #a7c6c3; }
   .waveforms span:nth-child(3) { width: 72%; background: #dba5a4; }
 
+
+  .workshop {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 5%;
+    padding: 7%;
+    background: linear-gradient(135deg, #102c43, #081522);
+  }
+  .workshop-screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border: 5px solid #05090f;
+    border-radius: .3rem;
+    background-color: #102848;
+    background-image:
+      linear-gradient(#cde0ef22 1px, transparent 1px),
+      linear-gradient(90deg, #cde0ef22 1px, transparent 1px);
+    background-size: 15% 17%;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #718595;
+  }
+  .workshop-circle {
+    position: absolute;
+    width: 42%;
+    aspect-ratio: 1;
+    border: 2px solid #eef6f9;
+    border-radius: 50%;
+    top: 16%;
+    left: 29%;
+  }
+  .workshop-circle::before, .workshop-circle::after {
+    content: "";
+    position: absolute;
+    background: #eef6f9;
+  }
+  .workshop-circle::before { width: 1px; height: 160%; left: 50%; top: -30%; }
+  .workshop-circle::after { height: 1px; width: 160%; top: 50%; left: -30%; }
+  .workshop-bars {
+    position: absolute;
+    inset: auto 0 8%;
+    height: 20%;
+    background: linear-gradient(90deg, #fff 0 14.285%, #ff0 14.285% 28.57%, #0ff 28.57% 42.855%, #0f0 42.855% 57.14%, #f0f 57.14% 71.425%, #f00 71.425% 85.71%, #00f 85.71%);
+  }
+  .workshop-code {
+    display: grid;
+    gap: .42rem;
+    color: #a3ebdb;
+    font: bold clamp(.42rem, .8vw, .7rem)/1.3 Consolas, monospace;
+  }
+  .workshop-code span { display: block; white-space: nowrap; }
+  .workshop-code span:nth-child(2n) { color: #f0d5a1; }
+
   @media (min-width: 64rem) {
     .labs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .details h2 { font-size: clamp(1.5rem, 2.45vw, 2.15rem); }
@@ -236,6 +288,19 @@
         <h2>FPGA Laboratory</h2>
         <p>Step a clock through a flip-flop, a register and a virtual HDMI receiver.</p>
         <a class="open" href="https://astralrandd.github.io/fpga-laboratory/" aria-label="Open FPGA Laboratory simulator">Open simulator</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="illustration workshop" aria-hidden="true">
+        <div class="workshop-screen"><div class="workshop-circle"></div><div class="workshop-bars"></div></div>
+        <div class="workshop-code"><span>module</span><span>testpattern</span><span>wire [23:0]</span><span>rgb;</span><span>endmodule</span></div>
+      </div>
+      <div class="details">
+        <h2>FPGA Test Card Workshop</h2>
+        <p>Design a television test card, preview changes and generate Verilog for the Tang Primer 20K.</p>
+        <a class="open" href="https://astralrandd.github.io/fpga-laboratory/test-card-workshop/" aria-label="Open FPGA Test Card Workshop">Open workshop</a>
+        <p class="next"><em>New</em> · Interactive design and live Verilog generation</p>
       </div>
     </article>
   </div>
