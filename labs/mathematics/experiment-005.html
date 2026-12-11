@@ -74,7 +74,9 @@ function draw(){
   text("formula",a+" × ("+b+") = "+ans);
   let positive=a*Math.abs(b);
   text("insight",b<0?"Multiplication by a negative reverses direction. "+Math.abs(b)+" positive copies of "+a+" give "+positive+"; reversing that displacement gives "+ans+".":b>0?"Take "+b+" copies of "+a+" to land at "+ans+".":"Zero copies give a displacement of zero.");
-  text("proof","Let k = "+Math.abs(b)+". Because k + (−k) = 0, the distributive law requires "+a+" × k + "+a+" × (−k) = "+a+" × 0 = 0. Since "+a+" × k = "+positive+", the other product must be "+(-positive)+", its additive inverse. This is why two negatives multiply to a positive.");
+  if(b<0)text("proof","Let k = "+Math.abs(b)+". Because k + (−k) = 0, the distributive law requires "+a+" × k + "+a+" × (−k) = "+a+" × 0 = 0. Since "+a+" × k = "+positive+", the other product must be "+(-positive)+", its additive inverse. When both original factors are negative this is positive.");
+  else if(b>0)text("proof","Multiplication by positive "+b+" means "+b+" copies of the directed number "+a+". Their sum is "+ans+". Multiplication by a negative, in contrast, reverses that direction by the distributive law.");
+  else text("proof","For any integer x, x × (0 + 0) = x × 0 + x × 0 by distributivity. But the left side is x × 0, so x × 0 must equal zero.");
  }else{
   arrow(0,a,108,"#257da3","start "+a);
   arrow(a,ans,56,"#c66b45","move "+b);
