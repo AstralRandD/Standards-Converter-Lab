@@ -53,7 +53,7 @@ function wirePresets(callback){document.querySelectorAll("[data-values]").forEac
 
 let a=4,b=6,step=0;
 function draw(){
- const m=lcm(a,b),g=gcd(a,b),width=Math.max(780,50+m*36),svg=$("graphic");
+ const m=lcm(a,b),g=gcd(a,b),width=Math.max(780,140+m*36),svg=$("graphic");
  svg.replaceChildren();svg.setAttribute("width",width);svg.setAttribute("viewBox","0 0 "+width+" 240");
  svg.setAttribute("role","img");svg.setAttribute("aria-label","Blue multiples of "+a+" and orange multiples of "+b+" through their first common multiple "+m);
  const x=k=>35+k*36;
