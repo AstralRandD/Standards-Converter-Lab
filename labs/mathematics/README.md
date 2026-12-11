@@ -1,44 +1,47 @@
-# Astral Virtual Mathematics Laboratory — Experiment 001
+# Astral Virtual Mathematics Laboratory — V0.2
 
-**Why do fractions need a common denominator?**  
-Edition V0.1 · 11 December 2026
+**Five complete interactive mathematical experiments** · 11 December 2026
 
-Live laboratory: https://astralrandd.github.io/Standards-Converter-Lab/labs/mathematics/
+Online index (Experiment 001): https://astralrandd.github.io/Standards-Converter-Lab/labs/mathematics/
 
-## Contents
+| Experiment | Interactive simulator | Illustrated Student's Manual |
+|---|---|---|
+| 001 — Common Denominators | [index.html](index.html) | [student-manual.html](student-manual.html) |
+| 002 — Lowest Common Multiples | [experiment-002.html](experiment-002.html) | [manual-002.html](manual-002.html) |
+| 003 — Highest Common Factors | [experiment-003.html](experiment-003.html) | [manual-003.html](manual-003.html) |
+| 004 — Prime Factorisation | [experiment-004.html](experiment-004.html) | [manual-004.html](manual-004.html) |
+| 005 — Negative Numbers | [experiment-005.html](experiment-005.html) | [manual-005.html](manual-005.html) |
 
-- [index.html](index.html) — responsive, interactive fraction-bar laboratory.
-- [student-manual.html](student-manual.html) — printable Student's Manual, with experiments, worked examples and answers.
-- [security-review.html](security-review.html) — limited, transparent source-inspection record (not an accredited security certificate).
+The lab forms the mathematics section of Astral Engineering's public [Virtual Laboratories](../index.html). A consistent navigation bar on every experiment lets students move through all five subjects.
 
-## How to experiment
+## Educational approach
 
-Set numerator and denominator for two fractions. Press **Step 1** to subdivide the two bars into equal-sized parts, and **Step 2** to combine them. Compare the displayed multiples and Euclidean algorithm, and open *Show the mathematical reasoning* for an algebraic explanation.
+**Don't just calculate it: understand it.** Aimed at thoughtful adults returning to elementary mathematics.
 
-Presets cover 1/3 + 1/4, 1/2 + 1/4, 2/3 + 3/4, and 3/5 + 2/7.
+- **001:** Customisable fraction bars, a three-stage demonstration, visual subdivisions, LCM/HCF calculations, equivalent fractions and improper sums.
+- **002:** Two sequences of multiples travel along a shared number line, with stages for revealing each and identifying the first common multiple.
+- **003:** Reveal and highlight shared factors, then step through each quotient and remainder of Euclid's algorithm.
+- **004:** Split composite circles into a factor tree and reconstruct the original integer from its prime factors and powers.
+- **005:** Number-line arrows illustrate signed addition and multiplication; distributive-law reasoning explains why two negative factors multiply to a positive.
 
-Both input fractions range from 0 to 1. The denominator range is 2–12. The sum can exceed one whole.
+Each printable manual contains objectives, worked examples, procedures, misconceptions, exercises and answers.
 
-The simulator uses LCM of **entered denominators**. For example, 2/4 + 1/6 is first treated in twelfths; simplifying 2/4 to 1/2 first makes sixths sufficient. The manual explores the distinction.
+## How to run offline
 
-## Running offline
+Each simulator is **a single self-contained HTML file** with embedded CSS, JavaScript and SVG. Save the corresponding file and open it in a current browser. An internet connection is not required for the calculation or illustrations. Save other experiments and manuals in the same folder if you also want navigation between them while offline.
 
-Download `index.html` and open it directly in a browser. The program's HTML, CSS and JavaScript are in one file. No build step, packages or network are needed for the simulator. Save `student-manual.html` and `security-review.html` separately if you also want those documents offline.
+The source includes no external code libraries, fonts, analytics or network APIs. Each HTML page declares a Content Security Policy that blocks scripted connections and external resources, while allowing its embedded CSS and JavaScript.
 
-The manual has **Print / save as PDF**, and a **Save manual** option.
+## Checking and limitations
 
-## Checks carried out for V0.1
+The [limited software security inspection](security-review.html) records the checks done on V0.2. Four new JavaScript simulators passed syntax parsing and selected mock-DOM interaction tests. Experiment 001 previously passed 121 independently checked denominator-pair arithmetic cases and its original simulated interaction tests. New experiments were also reviewed for external dependencies, browser storage, network APIs and HTML injection sinks.
 
-- JavaScript syntax parsed successfully.
-- Mock-DOM interaction checks for original bars, both conversion steps, examples, improper sums and input bounds passed.
-- Independent GCD/LCM checks passed for all 121 ordered denominator pairs from 2 through 12.
-- Static inspection found no external libraries, scripted network requests, local-file reading code, cookies, tracking code, or HTML-string injection.
-- A restrictive Content Security Policy meta tag is supplied to limit external resources and network connections.
+**This is not an independently certified security assessment, a real-browser accessibility audit or a full OWASP test.** Further manual browser checks are recommended.
 
-**Important:** These are focused, AI-assisted source and simulated-DOM checks, not physical-browser penetration testing, independent security assurance or full OWASP compliance. Review [the inspection record](security-review.html) for limitations. Browser/host security remains relevant.
+All experiments have bounded integer inputs: 001 uses numerator 0..denominator and denominators 2..12; 002 uses 2..12; 003 uses 2..84; 004 uses 2..144; 005 uses integers −8..8. In 001, LCM is taken over the entered denominators (which may not have been reduced).
 
-## Roadmap
+## Project layout and future ideas
 
-Experiment 002 — Lowest Common Multiples; 003 — Highest Common Factors; 004 — Prime Factorisation; 005 — Negative Numbers. **Not built yet.**
+For simplicity V0.2 lives inside `AstralRandD/Standards-Converter-Lab/labs/mathematics` rather than requiring another GitHub Pages repository. Future work could include arbitrary user-chosen branches in factor trees, a graphical proof of negative multiplication using a distributive rectangle, and follow-up work on algebra.
 
-Published as a folder in `AstralRandD/Standards-Converter-Lab` so it appears immediately in the shared Astral Virtual Laboratories front page. It can be moved to a dedicated `mathematics-laboratory` repository later if preferred.
+Project: Astral Engineering · Education and research.
