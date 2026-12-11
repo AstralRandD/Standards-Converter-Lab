@@ -19,17 +19,24 @@ ul,ol{padding-left:1.35rem}li{margin-bottom:.43rem}
 .answers{background:#fffaf2;padding:1.1rem 1.35rem;border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;font: .85rem/1.6 system-ui;color:#637084}
 @media print{@page{size:A4;margin:18mm}body{background:white}.page{max-width:none;padding:0}.actions{display:none}h2{break-after:avoid}.task,.visual,.note{break-inside:avoid}.hero{padding-top:.5rem}a{color:#1a2f49}}
-</style></head><body><main class="page">
+.manualnav{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}.manualnav a{display:inline-block;border:1px solid #cbb294;border-radius:99px;background:#fffbf2;color:#17283d;padding:.4rem .7rem;text-decoration:none;font:.81rem/1.3 system-ui}.manualnav a[aria-current=page]{background:#832e4b;color:white;border-color:#832e4b}</style></head><body><main class="page">
 <div class="hero">
 <div class="kicker">Astral Engineering · Virtual Mathematics Laboratory</div>
 <h1>Student's Manual</h1>
 <p class="sub">Experiment 001 — Why do fractions need a common denominator?</p>
-<p class="meta">Edition 0.1 · 11 December 2026 · For inquisitive adults and returning students · Works with the offline simulator</p>
+<p class="meta">Edition 0.2 · 11 December 2026 · For inquisitive adults and returning students · Works with the offline simulator</p>
 </div>
 <nav class="actions" aria-label="Manual actions">
 <a class="btn" href="index.html">← Open the experiment</a>
 <button type="button" onclick="window.print()">Print / save as PDF</button>
 <a class="btn" href="student-manual.html" download="Astral-Maths-Student-Manual-001.html">Save manual for offline reading</a>
+</nav>
+<nav class="manualnav" aria-label="Mathematics student's manuals">
+<a href="student-manual.html" aria-current="page">001 · Common Denominators</a>
+<a href="manual-002.html">002 · Lowest Common Multiples</a>
+<a href="manual-003.html">003 · Highest Common Factors</a>
+<a href="manual-004.html">004 · Prime Factorisation</a>
+<a href="manual-005.html">005 · Negative Numbers</a>
 </nav>
 <h2>1 · Aim</h2>
 <p>To discover why fractions cannot generally be added by simply adding their numerators and denominators, and why a shared denominator lets us count equal-sized pieces. You will find the <strong>lowest common denominator</strong> using two different ideas: common multiples and common factors.</p>
@@ -117,6 +124,6 @@ HCF = 2</p>
 </div>
 <h2>12 · Further questions</h2>
 <p>Is the rule “take the LCM of the denominators” still the best approach when the fractions have already been reduced? Can a fraction be simplified after addition? How would you explain all of this to someone who dislikes algebra?</p>
-<footer><p>ASTRAL ENGINEERING · Student's Manual · Experiment 001 · V0.1 · 11 December 2026</p>
+<footer><p>ASTRAL ENGINEERING · Student's Manual · Experiment 001 · V0.2 · 11 December 2026</p>
 <p>This is an educational handout, not a formal qualification or examination. The <a href="security-review.html">software security inspection</a> documents the scope and limits of checks on the simulator.</p></footer>
 </main></body></html>
