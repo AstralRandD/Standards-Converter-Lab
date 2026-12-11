@@ -1,71 +1,33 @@
-<!doctype html><html lang="en-GB"><head>
-<meta charset="utf-8">
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Limited Software Security Inspection Record | Astral Mathematics Laboratory</title>
-<style>
-:root{font:16px/1.6 system-ui,"Segoe UI",sans-serif;color:#1a2d44;background:#f9f2e7}
-*{box-sizing:border-box}body{margin:0}.page{max-width:940px;margin:0 auto;padding:3rem 2rem}
-header{border-top:9px solid #832e4b;border-bottom:1px solid #d1b99a;padding:1.6rem 0}
-.kicker{text-transform:uppercase;letter-spacing:.15em;font-size:.84rem;font-weight:800;color:#832e4b}
-h1{font:700 clamp(2rem,5vw,3.3rem)/1.2 Georgia,serif;margin:.6rem 0}h2{font:700 1.5rem/1.3 Georgia,serif;margin:2rem 0 .65rem;color:#832e4b}
-h3{margin:1.2rem 0 .3rem}p{margin:.5rem 0 1.1rem}
-.scope{font-size:1.1rem;color:#4b5d71}
-.status{border:2px solid #2e7360;background:#edf7f0;padding:1.1rem 1.35rem;margin:1.65rem 0;border-radius:6px}
-.status strong{display:block;font-size:1.17rem;color:#23543b}
-.warning{border-left:5px solid #832e4b;background:#fff8eb;padding:.9rem 1.1rem;margin:1.5rem 0}
-table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{border:1px solid #d8c6b1;padding:.65rem;text-align:left;vertical-align:top}
-th{background:#eee3d4}.pass{color:#256045;font-weight:800}.limited{color:#7d5132;font-weight:800}
-code{font-size:.86em;overflow-wrap:anywhere}a{color:#175f80}ul{padding-left:1.4rem}
-.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.25rem 0}
-a.button,button{background:#832e4b;color:white;border:0;border-radius:5px;padding:.6rem .9rem;text-decoration:none;cursor:pointer;font-weight:750}
-footer{border-top:1px solid #d6c3aa;margin-top:2rem;padding-top:1rem;color:#596a78;font-size:.85rem}
-@media print{@page{size:A4;margin:17mm}body{background:white}.page{padding:0;max-width:none}.actions{display:none}h2{break-after:avoid}tr,.status,.warning{break-inside:avoid}}
-</style></head><body><main class="page">
-<header>
-<div class="kicker">Astral Engineering · Public Software Assurance Record</div>
-<h1>Limited Software Security Inspection</h1>
-<p class="scope">Virtual Mathematics Laboratory, Experiment 001 — Common Denominators · Version 0.1 · 11 December 2026</p>
-</header>
-<div class="status"><strong>Recorded outcome: PASS for the explicitly listed source-level checks</strong>
-This is a <strong>limited self-assessment</strong> of a small static educational application. It is neither an independent audit nor a certification that the software is free of vulnerabilities.</div>
-<div class="actions"><a class="button" href="index.html">← Open laboratory</a><a class="button" href="student-manual.html">Student's manual</a><button type="button" onclick="window.print()">Print / save inspection record</button></div>
-<h2>1 · What was examined?</h2>
-<p>Source files from the public repository <strong>AstralRandD/Standards-Converter-Lab</strong>, published under <code>labs/mathematics/</code>:</p>
-<ul><li><code>index.html</code> — the simulator, including its embedded JavaScript and CSS.</li>
-<li><code>student-manual.html</code> — printable educational documentation.</li>
-<li>This <code>security-review.html</code> — the record itself, checked for its own external dependencies.</li></ul>
-<p><strong>Reproducibility:</strong> the simulator source was last modified in commit <code>b07a5148ddcfc639861a8307d6cb29ca80615165</code>; the student's manual in <code>caac552e4a99843cc0713e524ff5f4c3ceaf63af</code>. Subsequent changes require a fresh review.</p>
-<h2>2 · Checks and findings</h2>
-<table><thead><tr><th>Check</th><th>Method</th><th>Recorded finding</th></tr></thead><tbody>
-<tr><td>No external software dependencies</td><td>Inspect scripts, styles, images and resource links</td><td class="pass">PASS — simulator and manual bundle their HTML, styles and logic; external references in this report are links only, not loaded resources.</td></tr>
-<tr><td>No scripted network communications</td><td>Source search for <code>fetch</code>, XHR, WebSocket, EventSource and beacon APIs</td><td class="pass">PASS — none found in simulator code.</td></tr>
-<tr><td>No local file-reading features</td><td>Inspect for file inputs, FileReader, filesystem APIs and filesystem permission requests</td><td class="pass">PASS — none found. The optional Download link saves a copy only when clicked.</td></tr>
-<tr><td>No cookies, tracking or saved form data</td><td>Inspect for storage APIs, cookies, analytics and tracking endpoints</td><td class="pass">PASS — none found in the reviewed source.</td></tr>
-<tr><td>Safe presentation of user numbers</td><td>Review DOM operations and numeric input handling</td><td class="pass">PASS — input is converted to bounded integers; the display uses text nodes and constructed SVG elements, not HTML-string injection.</td></tr>
-<tr><td>Defence-in-depth policy</td><td>Inspect Content Security Policy meta declaration</td><td class="pass">PASS — policy restricts network connections, frames, plug-ins and external resources. Inline scripts and styles remain permitted.</td></tr>
-<tr><td>Program syntax and basic behaviour</td><td>Parse embedded JavaScript; run controlled mock-DOM interactions</td><td class="pass">PASS — initial display, guided steps, and example fractions tested.</td></tr>
-<tr><td>Arithmetic across denominator range</td><td>Independent comparison of GCD/LCM for denominator pairs 2–12</td><td class="pass">PASS — all 121 ordered pairs matched independently calculated results.</td></tr>
-<tr><td>Unexpected numeric input</td><td>Simulate out-of-range values</td><td class="pass">PASS — inputs clamped to configured bounds.</td></tr>
-<tr><td>Physical-browser and network monitoring</td><td>Not executed in this inspection</td><td class="limited">NOT TESTED — no live browser traffic capture or penetration test.</td></tr>
-<tr><td>Full OWASP ASVS or WSTG coverage</td><td>Beyond scope of this self-assessment</td><td class="limited">NOT CLAIMED — no assertion of full OWASP compliance.</td></tr>
+<title>Limited Security Inspection · Mathematics Laboratory V0.2</title><style>:root{color:#1c3045;background:#faf2e6;font:16px/1.58 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}.page{max-width:940px;margin:auto;padding:2.6rem 1.5rem}header{border-top:8px solid #7c2b4b;border-bottom:2px solid #d1bca0;padding:1.5rem 0}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,4vw,3.15rem);margin:.3rem 0}h2{font-size:1.5rem;margin-top:2.1rem;color:#7c2b4b}.eyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:#7c2b4b}.status{background:#e6f2e9;border:2px solid #3c7a55;padding:.85rem 1rem;border-radius:6px;margin:1rem 0}.caution{background:#fffaf0;border-left:4px solid #842e4b;padding:.8rem 1rem;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{text-align:left;vertical-align:top;border:1px solid #d3c0a4;padding:.55rem}th{background:#f0e4d3}.pass{color:#286145;font-weight:800}.limited{color:#956137;font-weight:800}a{color:#185f82}.links{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.links a{padding:.38rem .65rem;background:#fffaf1;border:1px solid #ccb79d;border-radius:6px;text-decoration:none}code{overflow-wrap:anywhere}.small{font-size:.9rem;color:#55687a}footer{border-top:1px solid #d0bca4;margin-top:2rem;padding-top:1rem;font-size:.86rem;color:#597083}@media print{@page{size:A4;margin:17mm}body{background:white}.page{max-width:none;padding:0}.links{display:none}tr,.status,.caution{break-inside:avoid}h2{break-after:avoid}}</style></head><body><main class="page">
+<header><div class="eyebrow">Astral Engineering · Public software assurance record</div><h1>Limited Software Security Inspection</h1><p>Virtual Mathematics Laboratory · Experiments 001–005 · V0.2 · 11 December 2026</p></header>
+<div class="status"><strong>PASS:</strong> Specified syntax, source-inspection and simulated-DOM functional checks. <strong>This is a limited AI-assisted self-review, not independent accreditation or a guarantee of safety.</strong></div>
+<nav class="links" aria-label="Review links"><a href="index.html">Experiment 001</a><a href="experiment-002.html">Experiment 002</a><a href="experiment-003.html">Experiment 003</a><a href="experiment-004.html">Experiment 004</a><a href="experiment-005.html">Experiment 005</a><a href="../">All laboratories</a></nav>
+<h2>1 · Scope</h2><p>Reviewed public source in <strong>AstralRandD/Standards-Converter-Lab/labs/mathematics</strong>: the five self-contained simulator files (<code>index.html</code>, <code>experiment-002.html</code> through <code>experiment-005.html</code>), their five Student's Manuals (<code>student-manual.html</code>, <code>manual-002.html</code> through <code>manual-005.html</code>), and this inspection record. The documents are static HTML with embedded CSS; the experiments also embed JavaScript.</p>
+<p class="small">Key simulator commits: 001 <code>d7cc61592239966185a10e57a72e2428b1769e3e</code>, 002 <code>e5291fee98dc87fe29c13e54e0884593b9f497c3</code>, 003 <code>d2b0a9f2ead83b5762d46d67bb501625737e7185</code>, 004 <code>96dff94550421453a9d81364570c1ff2cbe7d159</code>, 005 <code>f8347711cd608265519e9f293861b89b210d06ab</code>. Any subsequent source change should trigger a new inspection.</p>
+<h2>2 · Checks carried out</h2>
+<table><thead><tr><th>Area</th><th>What was checked</th><th>Result</th></tr></thead><tbody>
+<tr><td>JavaScript syntax</td><td>All four new simulators parsed using a JavaScript function compiler. Experiment 001's embedded code passed the earlier syntax check.</td><td class="pass">PASS</td></tr>
+<tr><td>Offline dependencies</td><td>Simulator script, styles and vector graphics are contained inside their HTML files. No external software libraries, fonts, analytics or network resources are referenced.</td><td class="pass">PASS: source inspection</td></tr>
+<tr><td>Dangerous APIs</td><td>Source search for <code>fetch</code>, XHR, WebSocket, DOM <code>innerHTML</code> assignments, cookies and browser storage. No local-file reading interfaces or permission requests are implemented.</td><td class="pass">PASS: source inspection</td></tr>
+<tr><td>Input bounds</td><td>Integer inputs are converted to numbers and clamped to the experiment's configured range. Out-of-range values were simulated in Experiments 001 and 005.</td><td class="pass">PASS: sampled cases</td></tr>
+<tr><td>DOM construction</td><td>Dynamic numbers are presented with <code>textContent</code> and DOM-created SVG objects. The script does not inject user input as HTML.</td><td class="pass">PASS: source inspection</td></tr>
+<tr><td>Content Security Policy</td><td>Each new simulator and manual specifies a restrictive meta CSP denying network connections, external resources, frames and plug-ins. Embedded script and style are permitted.</td><td class="pass">PASS: source inspection</td></tr>
+<tr><td>Experiment 001 arithmetic</td><td>Guided stages and improper-fraction output tested with a simulated DOM. Independent HCF/LCM calculations covered all 121 ordered denominator pairs from 2 to 12.</td><td class="pass">PASS: simulated tests</td></tr>
+<tr><td>Experiment 002</td><td>Initial display, second sequence, LCM of 4 &amp; 6, 8 &amp; 12, and coprime 7 &amp; 11.</td><td class="pass">PASS: simulated tests</td></tr>
+<tr><td>Experiment 003</td><td>48 &amp; 18 factor counts, common factors, Euclidean division sequence, and equal numbers 42 &amp; 42.</td><td class="pass">PASS: simulated tests</td></tr>
+<tr><td>Experiment 004</td><td>Tree starting state, a factor split, completion of 72 = 2³ × 3², a prime input (97), and 128 = 2⁷.</td><td class="pass">PASS: simulated tests</td></tr>
+<tr><td>Experiment 005</td><td>Negative×negative, negative×positive, positive+negative, negative+negative, and out-of-range input bounds.</td><td class="pass">PASS: simulated tests</td></tr>
+<tr><td>Actual browser accessibility and rendering</td><td>Live browser interaction, responsive rendering, keyboard-only audits and screen-reader testing have not yet been performed.</td><td class="limited">NOT TESTED</td></tr>
+<tr><td>Live traffic inspection and penetration testing</td><td>No real-browser network interception or adversarial security test.</td><td class="limited">NOT TESTED</td></tr>
+<tr><td>Independent OWASP ASVS/WSTG verification</td><td>Not performed. No OWASP certification or endorsement is claimed.</td><td class="limited">NOT CLAIMED</td></tr>
 </tbody></table>
-<h2>3 · How to use it with minimal risk</h2>
-<p>For an offline inspection, download <code>index.html</code> from the laboratory page, disconnect the computer from the internet, then open the saved file in an up-to-date browser. All calculations and graphics should work without contacting a server.</p>
-<p>For maximum caution, examine the source code first and run the offline copy in a current browser with normal operating-system protections enabled. Do not give unknown websites permission to access local files or install software.</p>
-<h2>4 · Remaining risks and limitations</h2>
-<div class="warning"><strong>Do not interpret this report as “guaranteed safe”.</strong>
-This inspection did not include an independent security assessor, vulnerability scanning of the browser/operating system, malicious-extension checks, full manual penetration testing, HTTP response-header examination, or live network interception. A source-level audit cannot guarantee the hosting service or the user's computer is free from compromise.</div>
-<p>The page's Content Security Policy uses <code>'unsafe-inline'</code> for its bundled JavaScript and CSS. This is a practical choice for a single-file offline laboratory, but less restrictive than hash- or nonce-based policies. The policy declared in a meta tag cannot enforce all restrictions that server-supplied headers can enforce.</p>
-<h2>5 · Relationship to recognised guidance</h2>
-<p>The inspection considered the <a href="https://owasp.org/projects/asvs">OWASP Application Security Verification Standard (ASVS)</a> and the <a href="https://wstg.owasp.org/">OWASP Web Security Testing Guide (WSTG)</a> as general reference material for web-application checks. The report does <em>not</em> claim full compliance with either. OWASP does not endorse or certify this software or this record.</p>
-<p>The linked OWASP pages are references only: they are <strong>not automatically opened or loaded</strong> by the simulator. They are optional reference links and are not needed to run the experiment.</p>
-<h2>6 · Certificate statement</h2>
-<p>I attest only that the <strong>specific source-level checks listed above</strong> were carried out on this version of the Astral Mathematics Laboratory and that their stated outcomes were observed in the described tests. The application remains an educational prototype and the assessment is neither independent nor accredited.</p>
-<p><strong>Review performed by:</strong> ChatGPT (AI-assisted development and self-review)<br>
-<strong>Published by:</strong> Astral Engineering<br>
-<strong>Inspection date:</strong> 11 December 2026<br>
-<strong>Next review:</strong> After any change to laboratory source or dependencies.</p>
-<footer><p>ASTRAL ENGINEERING · Limited source inspection · V0.1 · 11 December 2026<br>
-This is a traceable, non-accredited inspection record—not an official security certificate.</p></footer>
-</main></body></html>
+<h2>3 · Safety properties of the design</h2><p>The experiments are single-file HTML pages. All arithmetic runs locally in the browser. The UI requests neither installation nor account credentials, and the source includes no programmatic network calls, tracking, file reads or local storage. Inline SVG drawings and the page styles are generated locally.</p>
+<p>The embedded CSP denies <code>connect-src</code> and external resources; the <code>'unsafe-inline'</code> allowance for embedded JavaScript and CSS is deliberately less strict than nonce- or hash-based CSP. A CSP in an HTML meta tag cannot provide every protection available through server response headers.</p>
+<h2>4 · Practical offline use</h2><p>On any experiment page, select <strong>Save experiment offline</strong>, save the HTML file, and double-click it to open in an up-to-date browser. No other files are needed for that experiment to function. Links to other experiments and manuals will only work offline if those other HTML files have also been saved together under their original file names.</p>
+<p>You can disconnect from the network before opening the saved page, inspect the source with a text editor, or test it on a spare computer. Continue to keep your browser and operating system updated.</p>
+<h2>5 · What has <em>not</em> been established?</h2><div class="caution">This is not an “OWASP-approved certificate”, independent third-party audit, malware guarantee or comprehensive vulnerability assessment. The review cannot verify the security of GitHub Pages infrastructure, the browser installation, extensions, or the user's operating system. It does not substitute for physical-browser and accessibility testing.</div>
+<p>The applicable general guidance includes OWASP's Application Security Verification Standard and Web Security Testing Guide. Their official documents are optional references and are not required for the simulator to operate. OWASP neither conducted this inspection nor endorses these results.</p>
+<h2>6 · Attestation and next review</h2><p><strong>Inspection carried out by:</strong> ChatGPT (AI-assisted source inspection and simulated tests).<br><strong>Project:</strong> Astral Engineering, Virtual Mathematics Laboratory V0.2.<br><strong>Date:</strong> 11 December 2026.<br><strong>Next review:</strong> After source changes, and when live-browser testing is available.</p>
+<footer>Public, non-accredited inspection record · Astral Mathematics Laboratory V0.2. These checks are intentionally limited and reported with their actual scope.</footer></main></body></html>
