@@ -38,7 +38,7 @@ This is a <strong>limited self-assessment</strong> of a small static educational
 <p><strong>Reproducibility:</strong> the simulator source was last modified in commit <code>b07a5148ddcfc639861a8307d6cb29ca80615165</code>; the student's manual in <code>caac552e4a99843cc0713e524ff5f4c3ceaf63af</code>. Subsequent changes require a fresh review.</p>
 <h2>2 · Checks and findings</h2>
 <table><thead><tr><th>Check</th><th>Method</th><th>Recorded finding</th></tr></thead><tbody>
-<tr><td>No external software dependencies</td><td>Inspect scripts, styles, images and resource links</td><td class="pass">PASS — HTML, styles and logic are bundled; resource navigation is relative.</td></tr>
+<tr><td>No external software dependencies</td><td>Inspect scripts, styles, images and resource links</td><td class="pass">PASS — simulator and manual bundle their HTML, styles and logic; external references in this report are links only, not loaded resources.</td></tr>
 <tr><td>No scripted network communications</td><td>Source search for <code>fetch</code>, XHR, WebSocket, EventSource and beacon APIs</td><td class="pass">PASS — none found in simulator code.</td></tr>
 <tr><td>No local file-reading features</td><td>Inspect for file inputs, FileReader, filesystem APIs and filesystem permission requests</td><td class="pass">PASS — none found. The optional Download link saves a copy only when clicked.</td></tr>
 <tr><td>No cookies, tracking or saved form data</td><td>Inspect for storage APIs, cookies, analytics and tracking endpoints</td><td class="pass">PASS — none found in the reviewed source.</td></tr>
@@ -59,7 +59,7 @@ This inspection did not include an independent security assessor, vulnerability 
 <p>The page's Content Security Policy uses <code>'unsafe-inline'</code> for its bundled JavaScript and CSS. This is a practical choice for a single-file offline laboratory, but less restrictive than hash- or nonce-based policies. The policy declared in a meta tag cannot enforce all restrictions that server-supplied headers can enforce.</p>
 <h2>5 · Relationship to recognised guidance</h2>
 <p>The inspection considered the <a href="https://owasp.org/projects/asvs">OWASP Application Security Verification Standard (ASVS)</a> and the <a href="https://wstg.owasp.org/">OWASP Web Security Testing Guide (WSTG)</a> as general reference material for web-application checks. The report does <em>not</em> claim full compliance with either. OWASP does not endorse or certify this software or this record.</p>
-<p>The linked OWASP pages are references only: they are <strong>not automatically opened or loaded</strong> by the simulator. Note that the restrictive policy on this inspection page may prevent those external links loading in some browsers; you can copy the links into a fresh browser tab.</p>
+<p>The linked OWASP pages are references only: they are <strong>not automatically opened or loaded</strong> by the simulator. They are optional reference links and are not needed to run the experiment.</p>
 <h2>6 · Certificate statement</h2>
 <p>I attest only that the <strong>specific source-level checks listed above</strong> were carried out on this version of the Astral Mathematics Laboratory and that their stated outcomes were observed in the described tests. The application remains an educational prototype and the assessment is neither independent nor accredited.</p>
 <p><strong>Review performed by:</strong> ChatGPT (AI-assisted development and self-review)<br>
