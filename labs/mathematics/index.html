@@ -64,14 +64,27 @@ footer{border-top:1px solid #ddcbb0;margin-top:2rem;padding-top:1.1rem;color:#52
 @media(max-width:850px){.workbench{grid-template-columns:1fr}.mathbox,.lower{grid-template-columns:1fr}}
 @media(max-width:520px){.headerwrap{align-items:flex-start;flex-direction:column}.series{text-align:left}.panel-inner{padding:.9rem}.panel-head{padding:.75rem .9rem}}
 @media print{body{background:#fff}header{background:white;color:#152a3f}.brand,.series{color:#152a3f}button,.toplinks,.sidebar-help{display:none!important}.panel{box-shadow:none}.workbench{display:block}.workbench>.panel:first-child{display:none}.lower{display:block}.bar{max-width:100%}}
+
+.expnav{background:#eee2d1;border-bottom:1px solid #d3bfa3}
+.expnav>div{max-width:1200px;padding:.55rem 1.2rem;margin:auto;display:flex;gap:.45rem;flex-wrap:wrap}
+.expnav a{background:#fffbf2;border:1px solid #c9b49b;border-radius:99px;color:#22394d;padding:.37rem .7rem;text-decoration:none;font-size:.83rem}
+.expnav a[aria-current=page]{background:#832e4b;border-color:#832e4b;color:white}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#experiment">Skip to experiment</a>
 <header><div class="headerwrap">
 <div class="brand">ASTRAL ENGINEERING<strong>Virtual Mathematics Laboratory</strong></div>
-<div class="series">Experiment 001 &nbsp;·&nbsp; V0.1<br>Understanding, not memorising</div>
+<div class="series">Experiment 001 &nbsp;·&nbsp; V0.2<br>Understanding, not memorising</div>
 </div></header>
+<nav class="expnav" aria-label="Mathematics experiments"><div>
+<a href="index.html" aria-current="page">001 · Common Denominators</a>
+<a href="experiment-002.html">002 · Lowest Common Multiples</a>
+<a href="experiment-003.html">003 · Highest Common Factors</a>
+<a href="experiment-004.html">004 · Prime Factorisation</a>
+<a href="experiment-005.html">005 · Negative Numbers</a>
+</div></nav>
 <main id="experiment">
 <div class="kicker">The mathematics beneath the rule</div>
 <h1>Why do fractions need a common denominator?</h1>
@@ -143,9 +156,9 @@ footer{border-top:1px solid #ddcbb0;margin-top:2rem;padding-top:1.1rem;color:#52
 </div>
 <div class="lower">
 <section class="panel mini"><h2>Questions worth asking</h2><p>Why is multiplying the denominators always sufficient? Why isn't that necessarily the <em>lowest</em> choice? What changes when the denominators share a factor?</p></section>
-<section class="panel mini"><h2>Next experiments</h2><p>002 — Lowest Common Multiples &nbsp;·&nbsp; 003 — Highest Common Factors &nbsp;·&nbsp; 004 — Prime Factorisation &nbsp;·&nbsp; 005 — Negative Numbers. These are planned, not yet implemented.</p></section>
+<section class="panel mini"><h2>Continue experimenting</h2><p>All five experiments are now available. Next try <a href="experiment-002.html">002 — Lowest Common Multiples</a>, followed by <a href="experiment-003.html">003 — Highest Common Factors</a>, <a href="experiment-004.html">004 — Prime Factorisation</a> and <a href="experiment-005.html">005 — Negative Numbers</a>.</p></section>
 </div>
-<footer><div class="footer-links"><span>Astral Engineering · Educational prototype V0.1</span><a href="student-manual.html">Student's manual</a><a href="security-review.html">Security review: scope and limitations</a><a href="../">Laboratories index</a></div>
+<footer><div class="footer-links"><span>Astral Engineering · Educational prototype V0.2</span><a href="student-manual.html">Student's manual</a><a href="security-review.html">Security review: scope and limitations</a><a href="../">Laboratories index</a></div>
 <p>Designed to work offline. Calculations take place in your browser; the page does not request permission to access your personal files.</p></footer>
 </main>
 <script>
