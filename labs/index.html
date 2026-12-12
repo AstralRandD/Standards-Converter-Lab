@@ -269,6 +269,23 @@
   footer { border-top: 1px solid var(--rule); padding: 1.2rem 0 2.5rem; font: .87rem/1.5 system-ui,sans-serif; color: #504a4c; }
   @media(prefers-reduced-motion:reduce){ .labs article { transition:none; } }
   @media(max-width:42rem){ .hero-actions { align-items: stretch; } .hero-actions a { flex: 1; text-align:center; } }
+
+  /* The Astral Safety Desk — a no-script, inspect-before-visiting disclosure */
+  .safety-desk { margin-top: .9rem; width: 100%; background: #f4e8d9; border: 1px solid #c8a994; border-radius: .45rem; overflow: hidden; }
+  .safety-desk summary { padding: .7rem .8rem; cursor: pointer; font: 700 .89rem/1.45 system-ui,sans-serif; color: #62263a; }
+  .safety-desk summary:hover { background: #e9d5c4; }
+  .safety-desk summary:focus-visible { outline: 3px solid #245d79; outline-offset: -3px; }
+  .safety-desk[open] summary { border-bottom: 1px solid #c8a994; }
+  .safety-desk-content { padding: .7rem .85rem .9rem; }
+  .safety-desk-content p { font: .88rem/1.55 system-ui,sans-serif; margin: .4rem 0 .75rem; overflow-wrap: anywhere; }
+  .safety-desk-content .destination { padding: .55rem; background: #fffdf8; border: 1px solid #d5c7b8; border-radius: .25rem; user-select: all; }
+  .safety-desk-content code { font: .83rem/1.5 Consolas,monospace; overflow-wrap: anywhere; }
+  .safety-links { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: .7rem 0; font: 700 .86rem/1.4 system-ui,sans-serif; }
+  .safety-links a { color: #63304b; text-decoration: underline; text-underline-offset: 3px; }
+  .safety-desk-content .safety-caution { padding: .55rem; border-left: 3px solid #8e5360; background: #fff8e9; }
+  .safety-intro { padding: 1rem 1.2rem; border-radius: .55rem; border: 1px solid #b68e77; background: #fffaf1; margin: .2rem 0 1.5rem; }
+  .safety-intro h2 { font-size: 1.4rem; margin: 0; }
+  .safety-intro p { margin: .4rem 0 0; font-size: 1rem; line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -288,6 +305,10 @@
       <a class="secondary" href="#laboratories">Browse all laboratories ↓</a>
     </nav>
   </section>
+  <section class="safety-intro" aria-labelledby="safety-intro-title">
+    <h2 id="safety-intro-title">🛡️ The Astral Safety Desk</h2>
+    <p>Feeling unsure about a link? That's perfectly reasonable. <strong>Before opening any laboratory</strong>, select its <strong>Safety &amp; privacy</strong> panel. You can read the exact destination, check it independently and inspect the source code without visiting the laboratory. We won't ask you to take our word for it.</p>
+  </section>
   <div class="catalogue-title" id="laboratories"><h2>Choose your laboratory</h2><p>Free browser experiments · Some include downloadable offline editions</p></div>
   <div class="labs">
     <article>
@@ -299,6 +320,17 @@
         <span class="lab-tag">Television engineering · TB #24</span><h2>Standards Converter Lab</h2>
         <p>Explore how television pictures change between line standards.</p>
         <a class="open" href="../" aria-label="Open Standards Converter Lab simulator">Open simulator</a>
+        <details class="safety-desk">
+  <summary>🛡️ Safety &amp; privacy — check before opening</summary>
+  <div class="safety-desk-content">
+    <p><strong>Where this button goes:</strong></p>
+    <p class="destination"><code>https://astralrandd.github.io/Standards-Converter-Lab/</code></p>
+    <p><strong>What you can check:</strong> This address uses <code>https://</code>, which supports an encrypted connection; it is not proof that a website is harmless. The laboratory is hosted under GitHub Pages. Opening the link visits another web page; you do not need to install an application just to view the laboratory.</p>
+    <p><strong>Independent check:</strong> Copy the address above and paste it into a website reputation checker. The checker is a separate service and may receive the address you submit. Results are indicators, not guarantees.</p>
+    <div class="safety-links"><a href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal URL check ↗</a><a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing check ↗</a><a href="https://github.com/AstralRandD/Standards-Converter-Lab" target="_blank" rel="noopener noreferrer">Inspect project source on GitHub ↗</a></div>
+    <p class="safety-caution">You do not need to register or pay to use the public laboratory pages. Never enter a password or payment details because a page unexpectedly asks you to. No automated security scan has been performed by this panel.</p>
+  </div>
+</details>
         <p class="next"><em>Next experiment</em> · Horizontal scaling</p>
       </div>
     </article>
@@ -334,6 +366,17 @@
         <span class="lab-tag">Computer science</span><h2>Parsing Laboratory</h2>
         <p>Step through a parse and explore how alternative trees are formed.</p>
         <a class="open" href="https://astralrandd.github.io/parsing-laboratory/" aria-label="Open Parsing Laboratory simulator">Open simulator</a>
+        <details class="safety-desk">
+  <summary>🛡️ Safety &amp; privacy — check before opening</summary>
+  <div class="safety-desk-content">
+    <p><strong>Where this button goes:</strong></p>
+    <p class="destination"><code>https://astralrandd.github.io/parsing-laboratory/</code></p>
+    <p><strong>What you can check:</strong> This address uses <code>https://</code>, which supports an encrypted connection; it is not proof that a website is harmless. The laboratory is hosted under GitHub Pages. Opening the link visits another web page; you do not need to install an application just to view the laboratory.</p>
+    <p><strong>Independent check:</strong> Copy the address above and paste it into a website reputation checker. The checker is a separate service and may receive the address you submit. Results are indicators, not guarantees.</p>
+    <div class="safety-links"><a href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal URL check ↗</a><a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing check ↗</a><a href="https://github.com/AstralRandD/parsing-laboratory" target="_blank" rel="noopener noreferrer">Inspect project source on GitHub ↗</a></div>
+    <p class="safety-caution">You do not need to register or pay to use the public laboratory pages. Never enter a password or payment details because a page unexpectedly asks you to. No automated security scan has been performed by this panel.</p>
+  </div>
+</details>
       </div>
     </article>
     <article>
@@ -344,6 +387,17 @@
         <span class="lab-tag">Digital electronics · TB #25</span><h2>FPGA Laboratory</h2>
         <p>Step a clock through a flip-flop, a register and a virtual HDMI receiver.</p>
         <a class="open" href="https://astralrandd.github.io/fpga-laboratory/" aria-label="Open FPGA Laboratory simulator">Open simulator</a>
+        <details class="safety-desk">
+  <summary>🛡️ Safety &amp; privacy — check before opening</summary>
+  <div class="safety-desk-content">
+    <p><strong>Where this button goes:</strong></p>
+    <p class="destination"><code>https://astralrandd.github.io/fpga-laboratory/</code></p>
+    <p><strong>What you can check:</strong> This address uses <code>https://</code>, which supports an encrypted connection; it is not proof that a website is harmless. The laboratory is hosted under GitHub Pages. Opening the link visits another web page; you do not need to install an application just to view the laboratory.</p>
+    <p><strong>Independent check:</strong> Copy the address above and paste it into a website reputation checker. The checker is a separate service and may receive the address you submit. Results are indicators, not guarantees.</p>
+    <div class="safety-links"><a href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal URL check ↗</a><a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing check ↗</a><a href="https://github.com/AstralRandD/fpga-laboratory" target="_blank" rel="noopener noreferrer">Inspect project source on GitHub ↗</a></div>
+    <p class="safety-caution">You do not need to register or pay to use the public laboratory pages. Never enter a password or payment details because a page unexpectedly asks you to. No automated security scan has been performed by this panel.</p>
+  </div>
+</details>
       </div>
     </article>
 
@@ -356,6 +410,17 @@
         <span class="lab-tag">FPGA development</span><h2>FPGA Test Card Workshop</h2>
         <p>Design a television test card, preview changes and generate Verilog for the Tang Primer 20K.</p>
         <a class="open" href="https://astralrandd.github.io/fpga-laboratory/test-card-workshop/" aria-label="Open FPGA Test Card Workshop">Open workshop</a>
+        <details class="safety-desk">
+  <summary>🛡️ Safety &amp; privacy — check before opening</summary>
+  <div class="safety-desk-content">
+    <p><strong>Where this button goes:</strong></p>
+    <p class="destination"><code>https://astralrandd.github.io/fpga-laboratory/test-card-workshop/</code></p>
+    <p><strong>What you can check:</strong> This address uses <code>https://</code>, which supports an encrypted connection; it is not proof that a website is harmless. The laboratory is hosted under GitHub Pages. Opening the link visits another web page; you do not need to install an application just to view the laboratory.</p>
+    <p><strong>Independent check:</strong> Copy the address above and paste it into a website reputation checker. The checker is a separate service and may receive the address you submit. Results are indicators, not guarantees.</p>
+    <div class="safety-links"><a href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal URL check ↗</a><a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing check ↗</a><a href="https://github.com/AstralRandD/fpga-laboratory/tree/main/test-card-workshop" target="_blank" rel="noopener noreferrer">Inspect project source on GitHub ↗</a></div>
+    <p class="safety-caution">You do not need to register or pay to use the public laboratory pages. Never enter a password or payment details because a page unexpectedly asks you to. No automated security scan has been performed by this panel.</p>
+  </div>
+</details>
         <p class="next"><em>New</em> · Interactive design and live Verilog generation</p>
       </div>
     </article>
@@ -373,6 +438,17 @@
         <span class="lab-tag">Mathematical foundations · V0.2</span><h2>Mathematics Laboratory</h2>
         <p>Five interactive mathematics experiments: fractions, multiples, factors, prime numbers and negative numbers. Includes five Student's Manuals.</p>
         <a class="open" href="https://astralrandd.github.io/maths-lab/" aria-label="Open Astral Virtual Mathematics Laboratory">Open laboratory</a>
+        <details class="safety-desk">
+  <summary>🛡️ Safety &amp; privacy — check before opening</summary>
+  <div class="safety-desk-content">
+    <p><strong>Where this button goes:</strong></p>
+    <p class="destination"><code>https://astralrandd.github.io/maths-lab/</code></p>
+    <p><strong>What you can check:</strong> This address uses <code>https://</code>, which supports an encrypted connection; it is not proof that a website is harmless. The laboratory is hosted under GitHub Pages. Opening the link visits another web page; you do not need to install an application just to view the laboratory.</p>
+    <p><strong>Independent check:</strong> Copy the address above and paste it into a website reputation checker. The checker is a separate service and may receive the address you submit. Results are indicators, not guarantees.</p>
+    <div class="safety-links"><a href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal URL check ↗</a><a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing check ↗</a><a href="https://github.com/AstralRandD/maths-lab" target="_blank" rel="noopener noreferrer">Inspect project source on GitHub ↗</a></div>
+    <p class="safety-caution">You do not need to register or pay to use the public laboratory pages. Never enter a password or payment details because a page unexpectedly asks you to. No automated security scan has been performed by this panel.</p>
+  </div>
+</details>
         <p class="next"><em>V0.2</em> · Experiments 001–005, all available</p>
       </div>
     </article>
@@ -405,6 +481,17 @@
         <h2>Vector Calculus Laboratory</h2>
         <p>Eleven interactive experiments, from vectors and gradient to curl, Stokes' theorem and Maxwell's equations. Includes an introductory illustrated textbook.</p>
         <a class="open" href="https://astralrandd.github.io/vector-lab/" aria-label="Open Vector Calculus Laboratory">Open laboratory</a>
+        <details class="safety-desk">
+  <summary>🛡️ Safety &amp; privacy — check before opening</summary>
+  <div class="safety-desk-content">
+    <p><strong>Where this button goes:</strong></p>
+    <p class="destination"><code>https://astralrandd.github.io/vector-lab/</code></p>
+    <p><strong>What you can check:</strong> This address uses <code>https://</code>, which supports an encrypted connection; it is not proof that a website is harmless. The laboratory is hosted under GitHub Pages. Opening the link visits another web page; you do not need to install an application just to view the laboratory.</p>
+    <p><strong>Independent check:</strong> Copy the address above and paste it into a website reputation checker. The checker is a separate service and may receive the address you submit. Results are indicators, not guarantees.</p>
+    <div class="safety-links"><a href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal URL check ↗</a><a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing check ↗</a><a href="https://github.com/AstralRandD/vector-lab" target="_blank" rel="noopener noreferrer">Inspect project source on GitHub ↗</a></div>
+    <p class="safety-caution">You do not need to register or pay to use the public laboratory pages. Never enter a password or payment details because a page unexpectedly asks you to. No automated security scan has been performed by this panel.</p>
+  </div>
+</details>
         <p class="next"><em>New</em> · Eleven working educational prototypes</p>
       </div>
     </article>
