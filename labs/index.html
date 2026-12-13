@@ -286,6 +286,11 @@
   .safety-intro { padding: 1rem 1.2rem; border-radius: .55rem; border: 1px solid #b68e77; background: #fffaf1; margin: .2rem 0 1.5rem; }
   .safety-intro h2 { font-size: 1.4rem; margin: 0; }
   .safety-intro p { margin: .4rem 0 0; font-size: 1rem; line-height: 1.55; }
+  .college-grid { grid-template-columns: 1fr; }
+  .college-grid article { display: grid; grid-template-columns: 1fr 1fr; border-top: 4px solid var(--navy); }
+  .college-art { display: flex; align-items: center; background: #f7f2e5; padding: 1rem; }
+  .college-art img { display: block; width: 100%; height: auto; }
+  @media(max-width:42rem){ .college-grid article { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -297,19 +302,19 @@
 </header>
 <main class="wrap">
   <section class="hero" aria-labelledby="site-title">
-    <p class="eyebrow">Astral R&amp;D · A free collection of interactive experiments</p>
+    <p class="eyebrow">Astral R&amp;D · Free educational resources</p>
     <h1 id="site-title">Educational Laboratories</h1>
-    <p class="lead"><strong>Explore · Experiment · Understand.</strong> Mathematics, computers and television engineering are easier to understand when you can move a control, change a number and see what happens. Choose a laboratory below and start investigating. No account or subscription required.</p>
+    <p class="lead"><strong>Explore · Experiment · Understand.</strong> Mathematics, computers and television engineering are easier to understand when you can move a control, change a number and see what happens. Explore our standalone simulations, or enter the College for a structured programme of practical electronics. No account or subscription required.</p>
     <nav class="hero-actions" aria-label="Start exploring">
-      <a href="https://astralrandd.github.io/maths-lab/">Start with mathematics →</a>
-      <a class="secondary" href="#laboratories">Browse all laboratories ↓</a>
+      <a href="#laboratories">Explore simulations ↓</a>
+      <a class="secondary" href="#college">Explore the College ↓</a>
     </nav>
   </section>
   <section class="safety-intro" aria-labelledby="safety-intro-title">
     <h2 id="safety-intro-title">🛡️ The Astral Safety Desk</h2>
     <p>Feeling unsure about a link? That's perfectly reasonable. <strong>Before opening any laboratory</strong>, select its <strong>Safety &amp; privacy</strong> panel. You can read the exact destination, check it independently and inspect the source code without visiting the laboratory. We won't ask you to take our word for it.</p>
   </section>
-  <div class="catalogue-title" id="laboratories"><h2>Choose your laboratory</h2><p>Free browser experiments · Some include downloadable offline editions</p></div>
+  <div class="catalogue-title" id="laboratories"><h2>Interactive simulations &amp; virtual laboratories</h2><p>Free browser experiments · Some include downloadable offline editions</p></div>
   <div class="labs">
     <article>
       <div class="illustration television" aria-hidden="true">
@@ -453,7 +458,7 @@
       </div>
     </article>
 
-    <article id="transistor-card"><div class="illustration vector-calc" aria-hidden="true"><svg viewBox="0 0 480 240"><g stroke="#f4dfb5" stroke-width="5" fill="none"><circle cx="240" cy="120" r="70"/><path d="M120 120H220M220 80V160M220 100L280 50V20M220 140L280 190V220M260 185L280 190L275 170"/></g><text x="55" y="110" fill="#f4dfb5" font-size="22">B</text><text x="300" y="45" fill="#f4dfb5" font-size="22">C</text><text x="300" y="215" fill="#f4dfb5" font-size="22">E</text></svg></div><div class="details"><span class="lab-tag">Practical electronics · College</span><h2>Astral College of Electronics</h2><p>A free, developing college combining electronics theory, interactive laboratories, practical soldering and construction projects. Begin with the Transistor Laboratory; audio amplifiers and radio experiments are planned.</p><a class="open" href="https://astralrandd.github.io/Astral-College-of-Electronics/">Enter the college</a><details class="safety-desk"><summary>Safety &amp; privacy — check before opening</summary><div class="safety-desk-content"><p class="destination"><code>https://astralrandd.github.io/Astral-College-of-Electronics/</code></p><p>Free browser-based educational resources; no installation. Follow the supply limits and safety instructions for each practical exercise. No independent security or hardware validation has been performed.</p><div class="safety-links"><a href="https://github.com/AstralRandD/Astral-College-of-Electronics">Inspect source</a><a href="https://www.virustotal.com/gui/home/url">Independent URL check</a></div></div></details></div></article>
+    
     <article id="vector-calculus-card">
       <div class="illustration vector-calc" aria-hidden="true">
         <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
@@ -497,6 +502,10 @@
       </div>
     </article>
   </div>
+  <section id="college" aria-labelledby="college-title">
+    <div class="catalogue-title"><h2 id="college-title">The College</h2><p>Structured learning · Practical electronics · Real-world construction</p></div>
+    <div class="labs college-grid"><article id="transistor-card"><div class="college-art"><img src="https://astralrandd.github.io/Astral-College-of-Electronics/banner.png" alt="Astral College of Electronics engraving"></div><div class="details"><span class="lab-tag">Practical electronics · College</span><h2>Astral College of Electronics</h2><p>A free, developing college combining electronics theory, interactive laboratories, practical soldering and construction projects. Begin with the Transistor Laboratory; audio amplifiers and radio experiments are planned.</p><a class="open" href="https://astralrandd.github.io/Astral-College-of-Electronics/">Enter the college</a><details class="safety-desk"><summary>Safety &amp; privacy — check before opening</summary><div class="safety-desk-content"><p class="destination"><code>https://astralrandd.github.io/Astral-College-of-Electronics/</code></p><p>Free browser-based educational resources; no installation. Follow the supply limits and safety instructions for each practical exercise. No independent security or hardware validation has been performed.</p><div class="safety-links"><a href="https://github.com/AstralRandD/Astral-College-of-Electronics">Inspect source</a><a href="https://www.virustotal.com/gui/home/url">Independent URL check</a></div></div></details></div></article></div>
+  </section>
   <section class="resources" aria-labelledby="about-title">
     <h2 id="about-title">Learning by experiment</h2>
     <p>These are independently developed educational projects from Astral R&amp;D. The software is free to try, and the laboratories are works in progress. Mathematical and physical models should be treated as teaching prototypes, not externally certified scientific instruments.</p>
